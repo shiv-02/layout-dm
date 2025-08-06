@@ -191,15 +191,17 @@ class _RicoDataset(BaseDataset):
 
             W, H = img.size
             ltrb = convert_xywh_to_ltrb(bbox[i].T.numpy())
-            left, right = (ltrb[0] * W).astype(np.uint32), (ltrb[2] * W).astype(
-                np.uint32
+            left, right = (
+                (ltrb[0] * W).astype(np.uint32),
+                (ltrb[2] * W).astype(np.uint32),
             )
-            top, bottom = (ltrb[1] * H).astype(np.uint32), (ltrb[3] * H).astype(
-                np.uint32
+            top, bottom = (
+                (ltrb[1] * H).astype(np.uint32),
+                (ltrb[3] * H).astype(np.uint32),
             )
             draw = ImageDraw.Draw(img)
             patches = []
-            for (l, r, t, b) in zip(left, right, top, bottom):
+            for l, r, t, b in zip(left, right, top, bottom):
                 patches.append(img.crop((l, t, r, b)))
                 # draw.rectangle([(l, t), (r, b)], fill=(255, 0, 0))
                 draw.rectangle([(l, t), (r, b)], fill=(255, 255, 255))

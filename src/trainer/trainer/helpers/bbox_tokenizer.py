@@ -104,7 +104,7 @@ class BboxTokenizer:
 
         # add offset if vocabularies are not fully shared among xywh
         if len(self._var_order) == 4:
-            for (key, mult) in KEY_MULT_DICT[self.shared_bbox_vocab].items():
+            for key, mult in KEY_MULT_DICT[self.shared_bbox_vocab].items():
                 indices[..., self._var_names.index(key)] += self.num_bin_bboxes * mult
 
         # change var order if necessary
@@ -124,7 +124,7 @@ class BboxTokenizer:
 
         # subtract offset if vocabularies are not fully shared among xywh
         if len(self._var_order) == 4:
-            for (key, mult) in KEY_MULT_DICT[self.shared_bbox_vocab].items():
+            for key, mult in KEY_MULT_DICT[self.shared_bbox_vocab].items():
                 arr[..., self._var_names.index(key)] -= self.num_bin_bboxes * mult
 
         if self.bbox_quantization == "linear":

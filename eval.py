@@ -27,7 +27,7 @@ from trainer.helpers.util import set_seed
 
 def preprocess(layouts: List[Layout], max_len: int, device: torch.device):
     layout = defaultdict(list)
-    for (b, l) in layouts:
+    for b, l in layouts:
         pad_len = max_len - l.shape[0]
         bbox = torch.tensor(
             np.concatenate([b, np.full((pad_len, 4), 0.0)], axis=0),

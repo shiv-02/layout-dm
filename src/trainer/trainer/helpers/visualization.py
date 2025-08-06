@@ -120,7 +120,7 @@ def save_label(
     names: List[str],
     colors: List[Tuple[int]],
     out_path: Optional[Union[pathlib.PosixPath, str]] = None,
-    **kwargs
+    **kwargs,
     # canvas_size: Optional[Tuple[int]] = (60, 40),
 ):
     space, pad = 12, 12
@@ -143,11 +143,11 @@ def save_label(
         use_multiline = False
 
         if cnt[l] > 1:
-            add_width = d.textsize(f" × {cnt[l]}", font=fnt)[0] + pad
+            add_width = d.textbbox((0, 0), f" × {cnt[l]}", font=fnt)[2] + pad
         else:
             add_width = 0
 
-        width = d.textsize(text, font=fnt)[0]
+        width = d.textbbox((0, 0), text, font=fnt)[2]
         bbox = d.textbbox(
             (x_offset - (width + add_width) / 2, y_offset), text, font=fnt
         )
@@ -206,7 +206,7 @@ def save_label_with_size(
         text = f"{names[l]} ({w},{h})"
         add_width = 0
 
-        width = d.textsize(text, font=fnt)[0]
+        width = d.textbbox((0, 0), text, font=fnt)[2]
         bbox = d.textbbox(
             (x_offset - (width + add_width) / 2, y_offset), text, font=fnt
         )
@@ -289,7 +289,8 @@ def save_relation(
     def draw_text(x_offset, y_offset, text, color=None, first=False):
         if color is None:
             d.text((x_offset, y_offset), text, font=fnt, fill=(0, 0, 0))
-            x_offset = x_offset + d.textsize(text, font=fnt)[0] + space
+            text_bbox = d.textbbox((x_offset, y_offset), text, font=fnt)
+            x_offset = text_bbox[2] + space
         else:
             x_offset = x_offset + pad
 
@@ -297,9 +298,11 @@ def save_relation(
             bbox = d.textbbox((x_offset, y_offset), text, font=fnt)
             if bbox[2] - bbox[0] > 120 and " " in text:
                 use_multiline = True
-                h_old = d.textsize(text, font=fnt)[1]
+                h_old_bbox = d.textbbox((0, 0), text, font=fnt)
+                h_old = h_old_bbox[3] - h_old_bbox[1]
                 text = text.replace(" ", "\n")
-                h_new = d.multiline_textsize(text, font=fnt_sm)[1]
+                h_new_bbox = d.multiline_textbbox((0, 0), text, font=fnt_sm)
+                h_new = h_new_bbox[3] - h_new_bbox[1]
                 h_diff = h_new - h_old
                 if first:
                     y_offset = y_offset + h_diff / 2
@@ -318,10 +321,12 @@ def save_relation(
                     font=fnt_sm,
                     fill=(255, 255, 255),
                 )
-                text_width = d.multiline_textsize(text, font=fnt_sm)[0]
+                text_width_bbox = d.multiline_textbbox((0, 0), text, font=fnt_sm)
+                text_width = text_width_bbox[2] - text_width_bbox[0]
             else:
                 d.text((x_offset, y_offset), text, font=fnt, fill=(255, 255, 255))
-                text_width = d.textsize(text, font=fnt)[0]
+                text_width_bbox = d.textbbox((0, 0), text, font=fnt)
+                text_width = text_width_bbox[2] - text_width_bbox[0]
 
             x_offset = x_offset + text_width + space + pad
         return x_offset, y_offset

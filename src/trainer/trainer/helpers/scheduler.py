@@ -104,7 +104,6 @@ class ReduceLROnPlateauWithWarmup(object):
         warmup_lr=None,
         warmup=0,
     ):
-
         if factor >= 1.0:
             raise ValueError("Factor should be < 1.0.")
         self.factor = factor
@@ -333,8 +332,9 @@ class CosineAnnealingLRWithWarmup(object):
             param_group["lr"] = new_lr
             if self.verbose:
                 print(
-                    "Epoch {:5d}: reducing learning rate"
-                    " of group {} to {:.4e}.".format(epoch, i, new_lr)
+                    "Epoch {:5d}: reducing learning rate of group {} to {:.4e}.".format(
+                        epoch, i, new_lr
+                    )
                 )
 
     def _increase_lr(self, epoch):

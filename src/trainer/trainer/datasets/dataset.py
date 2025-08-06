@@ -117,8 +117,7 @@ class Dataset(torch.utils.data.Dataset):
         if hasattr(data, "num_node_features"):
             return data.num_node_features
         raise AttributeError(
-            f"'{data.__class__.__name__}' object has no "
-            f"attribute 'num_node_features'"
+            f"'{data.__class__.__name__}' object has no attribute 'num_node_features'"
         )
 
     @property
@@ -135,8 +134,7 @@ class Dataset(torch.utils.data.Dataset):
         if hasattr(data, "num_edge_features"):
             return data.num_edge_features
         raise AttributeError(
-            f"'{data.__class__.__name__}' object has no "
-            f"attribute 'num_edge_features'"
+            f"'{data.__class__.__name__}' object has no attribute 'num_edge_features'"
         )
 
     @property
@@ -222,7 +220,6 @@ class Dataset(torch.utils.data.Dataset):
             or (isinstance(idx, Tensor) and idx.dim() == 0)
             or (isinstance(idx, np.ndarray) and np.isscalar(idx))
         ):
-
             data = self.get(self.indices()[idx])
             data = data if self.transform is None else self.transform(data)
             return data

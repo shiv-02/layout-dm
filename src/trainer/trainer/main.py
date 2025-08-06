@@ -239,7 +239,7 @@ def train(
         total_iter_count += 1
 
         if total_iter_count % cfg.training.loss_plot_iter_interval == 0:
-            for (k, v) in losses.items():
+            for k, v in losses.items():
                 writer.add_scalar(k, v.cpu().item(), total_iter_count + 1)
 
         # below are for development

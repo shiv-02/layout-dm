@@ -286,7 +286,7 @@ def compute_perceptual_iou(
         for x in convert_xywh_to_ltrb(unique_box_1.T)
     ]
     canvas = np.zeros((N, N))
-    for (l, t, r, b) in zip(l1, t1, r1, b1):
+    for l, t, r, b in zip(l1, t1, r1, b1):
         canvas[t:b, l:r] = 1
     global_area_union = canvas.sum() / (N**2)
 

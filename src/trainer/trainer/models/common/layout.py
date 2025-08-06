@@ -34,7 +34,7 @@ class BboxEncoder(torch.nn.Module):
             emb = self.emb(bbox.float())
         elif self.fusion in ["emb_concat", "emb_add"]:
             embs = []
-            for (key, value) in zip(
+            for key, value in zip(
                 ["x", "y", "w", "h"],
                 torch.split(bbox, split_size_or_sections=1, dim=-1),
             ):
